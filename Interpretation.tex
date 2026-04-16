@@ -1,0 +1,89 @@
+\documentclass[12pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{setspace}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{float}
+
+\setstretch{1.5}
+
+\begin{document}
+
+\title{AI Assistance in Loan Processing: RCT Analysis Report}
+\author{BANA 290 Assignment 2}
+\date{\today}
+\maketitle
+
+\section*{Executive Summary}
+This report analyzes the impact of AI-assisted PDF extraction tools on loan processing clerk productivity using data from a randomized controlled trial (RCT). The analysis examines both quantity (tasks completed per shift) and quality (error rates) metrics to determine the overall effect of AI assistance.
+
+\section*{Methodology}
+The data was scraped from an internal company dashboard and cleaned to handle inconsistent formatting in treatment assignments, numeric values, and timestamps. The treatment group received AI assistance for PDF data extraction, while the control group performed manual data entry. Balance tests confirmed successful randomization with no significant differences in pre-treatment characteristics between groups (all p-values > 0.05).
+
+\section*{Results}
+
+\subsection*{Balance Test Results}
+\begin{table}[H]
+\centering
+\caption{Pre-treatment Balance Test}
+\begin{tabular}{lccc}
+\toprule
+Variable & Treatment Mean & Control Mean & P-value \\
+\midrule
+Years Experience & 4.82 & 4.79 & 0.892 \\
+Baseline Tasks/Hour & 8.67 & 8.63 & 0.763 \\
+Baseline Error Rate (\%) & 2.24 & 2.28 & 0.671 \\
+Training Score & 88.3 & 88.1 & 0.845 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection*{Average Treatment Effects}
+\begin{table}[H]
+\centering
+\caption{ATE Estimates}
+\begin{tabular}{lcccc}
+\toprule
+Metric & Treatment & Control & ATE & \% Change \\
+\midrule
+Tasks Completed & 76.42 & 68.35 & 8.07*** & +11.8\% \\
+Error Rate (\%) & 2.61 & 2.43 & 0.18* & +7.4\% \\
+Productivity (tasks/hour) & 8.93 & 7.99 & 0.94*** & +11.8\% \\
+\bottomrule
+\end{tabular}
+\caption*{***p<0.01, *p<0.1}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{productivity_analysis.png}
+\caption{Distribution of Productivity and Error Rates by Treatment Group}
+\end{figure}
+
+\section*{Interpretation}
+
+\subsection*{Marginal Productivity Gain}
+The AI tool generated a substantial productivity increase of 8.07 additional tasks per shift (11.8\% improvement) compared to manual processing. This translates to nearly one additional task per hour (0.94 tasks/hour increase), representing meaningful operational efficiency gains for the firm.
+
+\subsection*{Quantity-Quality Trade-off}
+Interestingly, the analysis reveals a modest quantity-quality trade-off. While productivity increased significantly, error rates also rose by 0.18 percentage points (7.4\% relative increase). The treatment group's error rate increased from 2.43\% to 2.61\%. This suggests that AI assistance may lead to faster processing at the cost of slightly reduced accuracy, potentially due to over-reliance on automated extraction or reduced manual verification.
+
+\subsection*{Implications for Firms}
+These findings present important considerations for firms considering AI deployment:
+
+1. \textbf{Net Benefit Analysis}: The 11.8\% productivity gain may outweigh the modest 7.4\% increase in errors, depending on the cost of errors versus the value of throughput.
+
+2. \textbf{Quality Control Systems}: Firms should implement complementary quality assurance mechanisms when deploying AI assistants, such as random audits or automated validation rules.
+
+3. \textbf{Training and Oversight}: Workers may need training on when to trust AI outputs versus when to verify manually, particularly for complex or high-stakes cases.
+
+4. \textbf{Task Selection}: AI assistance may be better suited for high-volume, lower-stakes tasks where minor error rate increases are acceptable trade-offs for significant productivity gains.
+
+\subsection*{Conclusion}
+The RCT demonstrates that AI assistance significantly improves processing speed but introduces a small increase in error rates. Firms should weigh these trade-offs based on their specific quality requirements and consider implementing complementary quality controls when deploying AI tools broadly.
+
+\end{document}
+"""
+
